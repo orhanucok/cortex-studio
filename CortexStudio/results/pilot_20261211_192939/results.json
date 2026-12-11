@@ -1,0 +1,1605 @@
+{
+  "name": "pilot",
+  "stamp": "20261211_192939",
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "tasks": [
+    "4class",
+    "lr",
+    "hf"
+  ],
+  "schemes": [
+    "cross",
+    "within"
+  ],
+  "models": [
+    "CSP+LDA",
+    "EEGNet",
+    "UB+LogReg",
+    "UB+MLP",
+    "UB+LogReg (RA)"
+  ],
+  "k_folds": 5,
+  "window_s": 4.0,
+  "runs": {
+    "lr": [
+      4,
+      8,
+      12
+    ],
+    "hf": [
+      6,
+      10,
+      14
+    ]
+  },
+  "leakage_checks": [
+    {
+      "check": "rest excluded from motor trials",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "window inside trial",
+      "ok": true,
+      "detail": "window=4.0s, min trial duration=4.10s"
+    },
+    {
+      "check": "cross/4class/fold0: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[5, 6, 7, 8, 9, 10] val=[3, 4] test=[1, 2]"
+    },
+    {
+      "check": "cross/4class/fold0: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/4class/fold1: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[1, 2, 7, 8, 9, 10] val=[5, 6] test=[3, 4]"
+    },
+    {
+      "check": "cross/4class/fold1: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/4class/fold2: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[1, 2, 3, 4, 9, 10] val=[7, 8] test=[5, 6]"
+    },
+    {
+      "check": "cross/4class/fold2: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/4class/fold3: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[1, 2, 3, 4, 5, 6] val=[9, 10] test=[7, 8]"
+    },
+    {
+      "check": "cross/4class/fold3: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/4class/fold4: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[3, 4, 5, 6, 7, 8] val=[1, 2] test=[9, 10]"
+    },
+    {
+      "check": "cross/4class/fold4: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S001/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S001/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S001/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S002/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S002/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S002/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S003/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S003/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S003/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S004/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S004/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S004/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S005/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S005/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S005/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S006/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S006/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S006/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S007/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S007/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S007/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S008/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S008/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S008/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S009/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S009/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S009/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S010/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S010/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/4class/S010/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/lr/fold0: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[5, 6, 7, 8, 9, 10] val=[3, 4] test=[1, 2]"
+    },
+    {
+      "check": "cross/lr/fold0: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/lr/fold1: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[1, 2, 7, 8, 9, 10] val=[5, 6] test=[3, 4]"
+    },
+    {
+      "check": "cross/lr/fold1: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/lr/fold2: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[1, 2, 3, 4, 9, 10] val=[7, 8] test=[5, 6]"
+    },
+    {
+      "check": "cross/lr/fold2: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/lr/fold3: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[1, 2, 3, 4, 5, 6] val=[9, 10] test=[7, 8]"
+    },
+    {
+      "check": "cross/lr/fold3: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/lr/fold4: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[3, 4, 5, 6, 7, 8] val=[1, 2] test=[9, 10]"
+    },
+    {
+      "check": "cross/lr/fold4: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S001/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S001/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S001/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S002/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S002/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S002/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S003/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S003/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S003/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S004/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S004/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S004/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S005/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S005/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S005/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S006/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S006/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S006/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S007/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S007/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S007/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S008/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S008/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S008/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S009/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S009/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S009/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S010/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S010/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/lr/S010/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/hf/fold0: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[5, 6, 7, 8, 9, 10] val=[3, 4] test=[1, 2]"
+    },
+    {
+      "check": "cross/hf/fold0: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/hf/fold1: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[1, 2, 7, 8, 9, 10] val=[5, 6] test=[3, 4]"
+    },
+    {
+      "check": "cross/hf/fold1: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/hf/fold2: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[1, 2, 3, 4, 9, 10] val=[7, 8] test=[5, 6]"
+    },
+    {
+      "check": "cross/hf/fold2: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/hf/fold3: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[1, 2, 3, 4, 5, 6] val=[9, 10] test=[7, 8]"
+    },
+    {
+      "check": "cross/hf/fold3: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "cross/hf/fold4: subject sets disjoint",
+      "ok": true,
+      "detail": "train=[3, 4, 5, 6, 7, 8] val=[1, 2] test=[9, 10]"
+    },
+    {
+      "check": "cross/hf/fold4: no test trial in train/val",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S001/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S001/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S001/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S002/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S002/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S002/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S003/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S003/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S003/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S004/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S004/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S004/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S005/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S005/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S005/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S006/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S006/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S006/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S007/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S007/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S007/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S008/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S008/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S008/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S009/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S009/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S009/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S010/test0: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S010/test1: runs disjoint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "within/hf/S010/test2: runs disjoint",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pretraining_overlap": {
+    "listed": true,
+    "detail": "Schalk2004Bci2000 (EEGMMIDB) IS among the 529 pretraining studies of Universal Brain (neuralbench registry; also source/universal_brain/configs/eeg.yaml, 'extended' corpus). Pretraining is self-supervised (no motor labels), but the encoder may have seen these recordings; the released Base 'was trained on a subset' that is not documented per study, so overlap cannot be ruled out. UB results must be read as potentially optimistic."
+  },
+  "ub_single_window_latency": {
+    "processor_ms": 3444.620999995095,
+    "encoder_ms": 354.6479999931762,
+    "device": "cpu"
+  },
+  "ub_cache": [
+    {
+      "subject": 1,
+      "channel_set": "all",
+      "channels": [
+        "FC5",
+        "FC3",
+        "FC1",
+        "FCz",
+        "FC2",
+        "FC4",
+        "FC6",
+        "C5",
+        "C3",
+        "C1",
+        "Cz",
+        "C2",
+        "C4",
+        "C6",
+        "CP5",
+        "CP3",
+        "CP1",
+        "CPz",
+        "CP2",
+        "CP4",
+        "CP6",
+        "Fp1",
+        "Fpz",
+        "Fp2",
+        "AF7",
+        "AF3",
+        "AFz",
+        "AF4",
+        "AF8",
+        "F7",
+        "F5",
+        "F3",
+        "F1",
+        "Fz",
+        "F2",
+        "F4",
+        "F6",
+        "F8",
+        "FT7",
+        "FT8",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "TP7",
+        "TP8",
+        "P7",
+        "P5",
+        "P3",
+        "P1",
+        "Pz",
+        "P2",
+        "P4",
+        "P6",
+        "P8",
+        "PO7",
+        "PO3",
+        "POz",
+        "PO4",
+        "PO8",
+        "O1",
+        "Oz",
+        "O2",
+        "Iz"
+      ],
+      "window_s": 4.0,
+      "device": "cpu",
+      "seconds_per_window": 1.4702713649999675,
+      "model": "Universal Brain Base (local, config.json + model.safetensors)",
+      "created": "2026-12-11 18:50:48"
+    }
+  ],
+  "system": {
+    "python": "3.12.10",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_build": null,
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "duration_s": 2698.0921295000007,
+  "model_dir": "models\\pilot_20261211_192939",
+  "summary": [
+    {
+      "scheme": "cross",
+      "task": "4class",
+      "model": "CSP+LDA",
+      "balanced_accuracy": 0.3038682221881053,
+      "balanced_accuracy_sd": 0.06118013186064216,
+      "accuracy": 0.3044444444444444,
+      "macro_f1": 0.23491537061817253,
+      "decoder_latency_ms": 0.2829000004567206,
+      "n_folds": 5,
+      "n": 900,
+      "p_binomial": 0.00012648509258014485,
+      "confusion": [
+        [
+          117,
+          53,
+          17,
+          43
+        ],
+        [
+          89,
+          58,
+          10,
+          63
+        ],
+        [
+          79,
+          71,
+          15,
+          59
+        ],
+        [
+          59,
+          64,
+          19,
+          84
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "4class",
+      "model": "EEGNet",
+      "balanced_accuracy": 0.4434122547991059,
+      "balanced_accuracy_sd": 0.06064812755034263,
+      "accuracy": 0.44222222222222224,
+      "macro_f1": 0.4356894625977946,
+      "decoder_latency_ms": 1.1180500005139038,
+      "n_folds": 5,
+      "n": 900,
+      "p_binomial": 4.316492480147927e-36,
+      "confusion": [
+        [
+          128,
+          28,
+          41,
+          33
+        ],
+        [
+          20,
+          122,
+          38,
+          40
+        ],
+        [
+          50,
+          51,
+          65,
+          58
+        ],
+        [
+          37,
+          54,
+          52,
+          83
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "4class",
+      "model": "UB+LogReg",
+      "balanced_accuracy": 0.3024812241090235,
+      "balanced_accuracy_sd": 0.025335751892812137,
+      "accuracy": 0.3011111111111111,
+      "macro_f1": 0.263756761634497,
+      "decoder_latency_ms": 0.21964999905321747,
+      "n_folds": 5,
+      "n": 900,
+      "p_binomial": 0.00029356861925926693,
+      "confusion": [
+        [
+          72,
+          55,
+          47,
+          56
+        ],
+        [
+          59,
+          60,
+          50,
+          51
+        ],
+        [
+          51,
+          43,
+          75,
+          55
+        ],
+        [
+          41,
+          46,
+          75,
+          64
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "4class",
+      "model": "UB+LogReg (RA)",
+      "balanced_accuracy": 0.3297816536963241,
+      "balanced_accuracy_sd": 0.06972853793589547,
+      "accuracy": 0.32999999999999996,
+      "macro_f1": 0.31131234611139474,
+      "decoder_latency_ms": 0.20289999520173296,
+      "n_folds": 5,
+      "n": 900,
+      "p_binomial": 4.5558249278965854e-08,
+      "confusion": [
+        [
+          99,
+          54,
+          28,
+          49
+        ],
+        [
+          69,
+          80,
+          29,
+          42
+        ],
+        [
+          58,
+          63,
+          47,
+          56
+        ],
+        [
+          56,
+          61,
+          38,
+          71
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "4class",
+      "model": "UB+MLP",
+      "balanced_accuracy": 0.2718197788387562,
+      "balanced_accuracy_sd": 0.009717470747997423,
+      "accuracy": 0.27111111111111114,
+      "macro_f1": 0.23403799979717216,
+      "decoder_latency_ms": 0.23074999990058132,
+      "n_folds": 5,
+      "n": 900,
+      "p_binomial": 0.07811069921844886,
+      "confusion": [
+        [
+          75,
+          69,
+          56,
+          30
+        ],
+        [
+          71,
+          70,
+          50,
+          29
+        ],
+        [
+          69,
+          55,
+          72,
+          28
+        ],
+        [
+          65,
+          71,
+          63,
+          27
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "hf",
+      "model": "CSP+LDA",
+      "balanced_accuracy": 0.5417736711390305,
+      "balanced_accuracy_sd": 0.08830984094068618,
+      "accuracy": 0.54,
+      "macro_f1": 0.479606372575714,
+      "decoder_latency_ms": 0.9948500010068528,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 0.04942623912342907,
+      "confusion": [
+        [
+          81,
+          143
+        ],
+        [
+          64,
+          162
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "hf",
+      "model": "EEGNet",
+      "balanced_accuracy": 0.5583263013283666,
+      "balanced_accuracy_sd": 0.07710829087088822,
+      "accuracy": 0.5555555555555556,
+      "macro_f1": 0.5465438315059388,
+      "decoder_latency_ms": 3.402549999009352,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 0.010395900123803831,
+      "confusion": [
+        [
+          138,
+          86
+        ],
+        [
+          114,
+          112
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "hf",
+      "model": "UB+LogReg",
+      "balanced_accuracy": 0.5697695627618395,
+      "balanced_accuracy_sd": 0.10597876828048973,
+      "accuracy": 0.5666666666666667,
+      "macro_f1": 0.5215979032638881,
+      "decoder_latency_ms": 0.7169999989855569,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 0.002678228545261299,
+      "confusion": [
+        [
+          168,
+          56
+        ],
+        [
+          139,
+          87
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "hf",
+      "model": "UB+LogReg (RA)",
+      "balanced_accuracy": 0.5478536043480217,
+      "balanced_accuracy_sd": 0.0743582317624496,
+      "accuracy": 0.5466666666666666,
+      "macro_f1": 0.5350084219448747,
+      "decoder_latency_ms": 0.7164000016928185,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 0.026572564132424228,
+      "confusion": [
+        [
+          108,
+          116
+        ],
+        [
+          88,
+          138
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "hf",
+      "model": "UB+MLP",
+      "balanced_accuracy": 0.4920032239439334,
+      "balanced_accuracy_sd": 0.0476170626289463,
+      "accuracy": 0.48888888888888893,
+      "macro_f1": 0.45935204103292193,
+      "decoder_latency_ms": 0.7175499995355494,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 0.6979363606357384,
+      "confusion": [
+        [
+          119,
+          105
+        ],
+        [
+          125,
+          101
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "lr",
+      "model": "CSP+LDA",
+      "balanced_accuracy": 0.5144251521425434,
+      "balanced_accuracy_sd": 0.03405007103368543,
+      "accuracy": 0.5177777777777778,
+      "macro_f1": 0.46187926836790305,
+      "decoder_latency_ms": 1.0959500032186043,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 0.2397705350658917,
+      "confusion": [
+        [
+          127,
+          103
+        ],
+        [
+          114,
+          106
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "lr",
+      "model": "EEGNet",
+      "balanced_accuracy": 0.7646770500031369,
+      "balanced_accuracy_sd": 0.05750934599584881,
+      "accuracy": 0.7644444444444445,
+      "macro_f1": 0.7622023098403059,
+      "decoder_latency_ms": 3.387999997357838,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 1.0671258300198087e-30,
+      "confusion": [
+        [
+          179,
+          51
+        ],
+        [
+          55,
+          165
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "lr",
+      "model": "UB+LogReg",
+      "balanced_accuracy": 0.49720089089654307,
+      "balanced_accuracy_sd": 0.03889524025174168,
+      "accuracy": 0.4955555555555556,
+      "macro_f1": 0.4726055845554571,
+      "decoder_latency_ms": 0.5613000030280091,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 0.5931520926987022,
+      "confusion": [
+        [
+          108,
+          122
+        ],
+        [
+          105,
+          115
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "lr",
+      "model": "UB+LogReg (RA)",
+      "balanced_accuracy": 0.5202461729092164,
+      "balanced_accuracy_sd": 0.058990355713744315,
+      "accuracy": 0.52,
+      "macro_f1": 0.5098283549395908,
+      "decoder_latency_ms": 0.7656000016140752,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 0.21146912203607038,
+      "confusion": [
+        [
+          128,
+          102
+        ],
+        [
+          114,
+          106
+        ]
+      ]
+    },
+    {
+      "scheme": "cross",
+      "task": "lr",
+      "model": "UB+MLP",
+      "balanced_accuracy": 0.5325458780350084,
+      "balanced_accuracy_sd": 0.062225136115639436,
+      "accuracy": 0.5333333333333333,
+      "macro_f1": 0.5272228201288268,
+      "decoder_latency_ms": 0.8488000021316111,
+      "n_folds": 5,
+      "n": 450,
+      "p_binomial": 0.08576678399589356,
+      "confusion": [
+        [
+          133,
+          97
+        ],
+        [
+          113,
+          107
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "4class",
+      "model": "CSP+LDA",
+      "balanced_accuracy": 0.3214285714285714,
+      "balanced_accuracy_sd": 0.2269121045347233,
+      "accuracy": 0.3222222222222222,
+      "macro_f1": 0.2701851527801196,
+      "decoder_latency_ms": 0.3255750016251113,
+      "n_folds": 30,
+      "n": 900,
+      "p_binomial": 6.697980651772698e-07,
+      "confusion": [
+        [
+          68,
+          31,
+          66,
+          65
+        ],
+        [
+          42,
+          50,
+          75,
+          53
+        ],
+        [
+          64,
+          53,
+          76,
+          31
+        ],
+        [
+          63,
+          20,
+          47,
+          96
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "4class",
+      "model": "EEGNet",
+      "balanced_accuracy": 0.29255952380952377,
+      "balanced_accuracy_sd": 0.06932649397474873,
+      "accuracy": 0.2922222222222222,
+      "macro_f1": 0.23928308498398804,
+      "decoder_latency_ms": 0.9993750009016367,
+      "n_folds": 30,
+      "n": 900,
+      "p_binomial": 0.0022297958961239486,
+      "confusion": [
+        [
+          68,
+          17,
+          80,
+          65
+        ],
+        [
+          43,
+          33,
+          66,
+          78
+        ],
+        [
+          52,
+          24,
+          75,
+          73
+        ],
+        [
+          56,
+          24,
+          59,
+          87
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "4class",
+      "model": "UB+LogReg",
+      "balanced_accuracy": 0.2994047619047619,
+      "balanced_accuracy_sd": 0.11426294159403473,
+      "accuracy": 0.3,
+      "macro_f1": 0.266159676206241,
+      "decoder_latency_ms": 0.2365000000281725,
+      "n_folds": 30,
+      "n": 900,
+      "p_binomial": 0.00038485840406140735,
+      "confusion": [
+        [
+          57,
+          32,
+          67,
+          74
+        ],
+        [
+          29,
+          42,
+          63,
+          86
+        ],
+        [
+          38,
+          52,
+          71,
+          63
+        ],
+        [
+          44,
+          43,
+          39,
+          100
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "4class",
+      "model": "UB+LogReg (RA)",
+      "balanced_accuracy": 0.2994047619047619,
+      "balanced_accuracy_sd": 0.11426294159403473,
+      "accuracy": 0.3,
+      "macro_f1": 0.266159676206241,
+      "decoder_latency_ms": 0.2519749996281462,
+      "n_folds": 30,
+      "n": 900,
+      "p_binomial": 0.00038485840406140735,
+      "confusion": [
+        [
+          57,
+          32,
+          67,
+          74
+        ],
+        [
+          29,
+          42,
+          63,
+          86
+        ],
+        [
+          38,
+          52,
+          71,
+          63
+        ],
+        [
+          44,
+          43,
+          39,
+          100
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "4class",
+      "model": "UB+MLP",
+      "balanced_accuracy": 0.26413690476190477,
+      "balanced_accuracy_sd": 0.09173131070753057,
+      "accuracy": 0.26666666666666666,
+      "macro_f1": 0.2352167474900907,
+      "decoder_latency_ms": 0.28117499823565595,
+      "n_folds": 30,
+      "n": 900,
+      "p_binomial": 0.13247798628099677,
+      "confusion": [
+        [
+          59,
+          32,
+          93,
+          46
+        ],
+        [
+          39,
+          35,
+          95,
+          51
+        ],
+        [
+          46,
+          62,
+          69,
+          47
+        ],
+        [
+          41,
+          46,
+          62,
+          77
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "hf",
+      "model": "CSP+LDA",
+      "balanced_accuracy": 0.7193452380952381,
+      "balanced_accuracy_sd": 0.18800049512127795,
+      "accuracy": 0.7177777777777778,
+      "macro_f1": 0.6815801692312663,
+      "decoder_latency_ms": 1.0476250008650823,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 4.5867398695163564e-21,
+      "confusion": [
+        [
+          161,
+          63
+        ],
+        [
+          64,
+          162
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "hf",
+      "model": "EEGNet",
+      "balanced_accuracy": 0.50625,
+      "balanced_accuracy_sd": 0.1272482111105039,
+      "accuracy": 0.5044444444444445,
+      "macro_f1": 0.4652478455497031,
+      "decoder_latency_ms": 3.513074998409138,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 0.443778711951917,
+      "confusion": [
+        [
+          106,
+          118
+        ],
+        [
+          105,
+          121
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "hf",
+      "model": "UB+LogReg",
+      "balanced_accuracy": 0.5928571428571429,
+      "balanced_accuracy_sd": 0.13100461713798792,
+      "accuracy": 0.5933333333333334,
+      "macro_f1": 0.5734610675129251,
+      "decoder_latency_ms": 0.7491000014852034,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 4.369850164566202e-05,
+      "confusion": [
+        [
+          118,
+          106
+        ],
+        [
+          77,
+          149
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "hf",
+      "model": "UB+LogReg (RA)",
+      "balanced_accuracy": 0.5928571428571429,
+      "balanced_accuracy_sd": 0.13100461713798792,
+      "accuracy": 0.5933333333333334,
+      "macro_f1": 0.5734610675129251,
+      "decoder_latency_ms": 0.7022000008873874,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 4.369850164566202e-05,
+      "confusion": [
+        [
+          118,
+          106
+        ],
+        [
+          77,
+          149
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "hf",
+      "model": "UB+MLP",
+      "balanced_accuracy": 0.5696428571428572,
+      "balanced_accuracy_sd": 0.11294822352007405,
+      "accuracy": 0.5733333333333334,
+      "macro_f1": 0.5359401013814461,
+      "decoder_latency_ms": 0.7520750004914589,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 0.0010741520803231753,
+      "confusion": [
+        [
+          95,
+          129
+        ],
+        [
+          63,
+          163
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "lr",
+      "model": "CSP+LDA",
+      "balanced_accuracy": 0.6395833333333333,
+      "balanced_accuracy_sd": 0.1605514249624439,
+      "accuracy": 0.64,
+      "macro_f1": 0.5914597663906117,
+      "decoder_latency_ms": 1.0349249987484654,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 1.5107873187147915e-09,
+      "confusion": [
+        [
+          152,
+          78
+        ],
+        [
+          84,
+          136
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "lr",
+      "model": "EEGNet",
+      "balanced_accuracy": 0.5568452380952381,
+      "balanced_accuracy_sd": 0.12030420051967788,
+      "accuracy": 0.5622222222222223,
+      "macro_f1": 0.5175835148708349,
+      "decoder_latency_ms": 3.5386500003369292,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 0.004722855953704668,
+      "confusion": [
+        [
+          143,
+          87
+        ],
+        [
+          110,
+          110
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "lr",
+      "model": "UB+LogReg",
+      "balanced_accuracy": 0.5452380952380953,
+      "balanced_accuracy_sd": 0.13637811892186444,
+      "accuracy": 0.5466666666666666,
+      "macro_f1": 0.5225306667876327,
+      "decoder_latency_ms": 0.7204499997897074,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 0.026572564132424228,
+      "confusion": [
+        [
+          144,
+          86
+        ],
+        [
+          118,
+          102
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "lr",
+      "model": "UB+LogReg (RA)",
+      "balanced_accuracy": 0.5452380952380953,
+      "balanced_accuracy_sd": 0.13637811892186444,
+      "accuracy": 0.5466666666666666,
+      "macro_f1": 0.5225306667876327,
+      "decoder_latency_ms": 0.715275000402471,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 0.026572564132424228,
+      "confusion": [
+        [
+          144,
+          86
+        ],
+        [
+          118,
+          102
+        ]
+      ]
+    },
+    {
+      "scheme": "within",
+      "task": "lr",
+      "model": "UB+MLP",
+      "balanced_accuracy": 0.5550595238095238,
+      "balanced_accuracy_sd": 0.12038643221890652,
+      "accuracy": 0.551111111111111,
+      "macro_f1": 0.5110962044205078,
+      "decoder_latency_ms": 0.7563250001112465,
+      "n_folds": 30,
+      "n": 450,
+      "p_binomial": 0.016889522026066108,
+      "confusion": [
+        [
+          92,
+          138
+        ],
+        [
+          64,
+          156
+        ]
+      ]
+    }
+  ]
+}
