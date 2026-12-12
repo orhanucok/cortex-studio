@@ -53,7 +53,7 @@ def main():
     if any(m.startswith("UB") for m in a.models):
         missing = [s for s in subjects if not ub.cache_path(s).is_file()]
         if missing:
-            sys.exit(f"Embedding önbelleği eksik: {missing}. Önce: python scripts/embed.py --subjects {' '.join(map(str, missing))}")
+            sys.exit(f"Embedding cache missing: {missing}. First run: python scripts/embed.py --subjects {' '.join(map(str, missing))}")
     t = time.perf_counter()
     out = experiment.run(subjects, a.tasks, a.schemes, a.models, a.k, a.name, log=lambda m: print(m, flush=True))
     res = experiment.load_run(out)
@@ -61,11 +61,11 @@ def main():
         train_deploy(subjects, Path(experiment.paths.STUDIO / res["result"]["model_dir"]),
                      models=[m for m in a.models if m.startswith("UB")])
     s = res["summary"]
-    print("\nÖZET (balanced accuracy, ortalama ± SS katlar üzerinde)")
+    print("\nSUMMARY (balanced accuracy, mean ± SD over folds)")
     for _, r in s.sort_values(["scheme", "task", "balanced_accuracy"], ascending=[True, True, False]).iterrows():
         print(f"  {r.scheme:6s} {r.task:6s} {r.model:10s} {r.balanced_accuracy:.3f} ± {r.balanced_accuracy_sd:.3f}"
               f"  acc={r.accuracy:.3f} f1={r.macro_f1:.3f} p={r.p_binomial:.2g} lat={r.decoder_latency_ms:.2f}ms")
-    print(f"Toplam süre: {(time.perf_counter() - t) / 60:.1f} dk")
+    print(f"Total time: {(time.perf_counter() - t) / 60:.1f} min")
     np.set_printoptions(precision=3)
 
 

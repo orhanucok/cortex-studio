@@ -27,13 +27,15 @@ from scipy.stats import binomtest
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, confusion_matrix, f1_score
 
 from . import data, decoders, paths, ub
+from .i18n import BiDict
 
 TASKS = {
     "4class": (0, 1, 2, 3),
     "lr": (0, 1),
     "hf": (2, 3),
 }
-TASK_TR = {"4class": "4 sınıf (sol/sağ/iki el/iki ayak)", "lr": "Sol el vs sağ el", "hf": "İki el vs iki ayak"}
+TASK_TR = BiDict({"4class": ("4 classes (left/right/both hands/feet)", "4 sınıf (sol/sağ/iki el/iki ayak)"),
+                  "lr": ("Left vs right hand", "Sol el vs sağ el"), "hf": ("Both hands vs both feet", "İki el vs iki ayak")})
 RUN_PAIRS = ((4, 6), (8, 10), (12, 14))
 
 
@@ -248,7 +250,7 @@ def run(subjects, tasks=("4class", "lr", "hf"), schemes=("cross", "within"), mod
     out_dir.mkdir(parents=True)
     model_dir.mkdir(parents=True)
     rec = Recorder()
-    log(f"Veri yükleniyor: {len(subjects)} katılımcı")
+    log(f"Loading data: {len(subjects)} subjects")
     feats = tuple(sorted({decoders.make(m).feature for m in models}))
     sds = [load_subject(s, feats=feats) for s in subjects]
     rec.check("rest excluded from motor trials", all((sd.meta.label >= 0).all() for sd in sds))
@@ -263,7 +265,7 @@ def run(subjects, tasks=("4class", "lr", "hf"), schemes=("cross", "within"), mod
             run_within(sds, task, models, rec, log)
     live = None
     if any(f.startswith("ub") for f in feats):
-        log("Universal Brain tek pencere gecikmesi ölçülüyor")
+        log("Measuring Universal Brain single-window latency")
         live = ub_live_latency(subjects[-1])
     folds = pd.DataFrame(rec.rows)
     preds = pd.DataFrame(rec.preds)
@@ -297,7 +299,7 @@ def run(subjects, tasks=("4class", "lr", "hf"), schemes=("cross", "within"), mod
     )
     (out_dir / "results.json").write_text(json.dumps(result, indent=2, default=str), encoding="utf-8")
     (paths.RESULTS / "latest.txt").write_text(out_dir.name, encoding="utf-8")
-    log(f"Sonuçlar: {out_dir}")
+    log(f"Results: {out_dir}")
     return out_dir
 
 

@@ -26,8 +26,16 @@ python -m cortex studio
 Keep pull requests focused, describe how you tested them, and include before/after
 numbers when a change affects results.
 
+## Interface text
+
+The UI is English by default with an optional Turkish version. Write every visible string where
+it is used as `T("English", "Türkçe")` (`from cortex.i18n import T`); if you don't speak Turkish,
+put the English text in both places and say so in the pull request. Keep `T()` calls inside
+functions or page code, not in module-level constants, so the text follows the language switch.
+Text that is stored in `st.session_state` should be language-neutral data or an `i18n.Bi` value.
+
 ## Good first issues
 
-- English translations for a page in `views/`
+- Proofread the English or Turkish wording of a page in `views/`
 - A dataset adapter (for example through MOABB) next to `cortex/data.py`
 - A reader for another file format in `cortex/userdata.py`

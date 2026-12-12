@@ -131,6 +131,21 @@ def test_cli_and_paths():
     assert paths.MODEL in paths.SIZES or (paths.MODEL / "config.json").is_file()
 
 
+def test_i18n_english_default():
+    from cortex import i18n
+
+    # outside a Streamlit session the language is CORTEX_LANG, English unless set
+    if i18n.DEFAULT == "en":
+        assert i18n.T("Subject", "Katılımcı") == "Subject"
+        assert data.CLASS_TR["left_hand"] == "Left hand"
+        assert f"{i18n.Bi('fold 0', 'kat 0')}" == "fold 0"
+        assert robot.stop_action()[1].startswith("Stop")
+    d = i18n.BiDict(a=("one", "bir"))
+    assert d["a"] == d.get("a") == i18n.T("one", "bir") and d.get("x") is None
+    tracks = worldmodel.research_tracks()
+    assert tracks and set(tracks[0]) == {"name", "goal", "status", "ready", "next"}
+
+
 def test_universal_brain_embedding():
     from cortex import ub
 

@@ -22,11 +22,13 @@ import numpy as np
 import pandas as pd
 
 from . import channels, data, paths
+from .i18n import T
 
-LICENSE_NOTE = (
-    "Universal Brain ağırlıkları CC BY-NC 4.0 (ticari kullanım yok); kaynak kodu MIT. "
-    "Klinik tanı veya bireysel karar için kullanılamaz."
-)
+def license_note() -> str:
+    return T("Universal Brain weights: CC BY-NC 4.0 (no commercial use); its code is MIT. "
+             "Not for clinical diagnosis or decisions about a person.",
+             "Universal Brain ağırlıkları CC BY-NC 4.0 (ticari kullanım yok); kaynak kodu MIT. "
+             "Klinik tanı veya bireysel karar için kullanılamaz.")
 _lock = threading.Lock()
 _model: "UBModel | None" = None
 
@@ -111,7 +113,7 @@ def embed_subject(subject: int, channel_set: str = "all", force: bool = False, l
         times.append(tok.mean(axis=1).astype(np.float16))
         globs.append(tok.mean(axis=(1, 2)).astype(np.float32))
         metas.append(ev)
-        log(f"  {data.subject_id(subject)} R{run:02d}: {len(ev)} pencere, tokens {tok.shape}")
+        log(f"  {data.subject_id(subject)} R{run:02d}: {len(ev)} windows, tokens {tok.shape}")
     meta = pd.concat(metas, ignore_index=True)
     meta.insert(0, "subject", subject)
     meta["trial_id"] = [f"{data.subject_id(subject)}_R{r:02d}_{i:02d}" for r, i in zip(meta.run, meta.event_index)]

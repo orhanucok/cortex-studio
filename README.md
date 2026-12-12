@@ -54,7 +54,7 @@ Anything simulated carries an orange **SYNTHETIC** badge in the app.
   <img src="docs/img/motor_decoder.jpg" width="49%" alt="Motor Decoder with the pretraining-overlap warning">
 </p>
 
-> The interface is currently in Turkish; an English UI is the next item on the roadmap.
+The interface is in English by default. A Turkish UI is one click away: the **EN / TR** switch in the sidebar, `?lang=tr` in the URL, or `CORTEX_LANG=tr` in the environment.
 
 ## Install
 
@@ -114,7 +114,7 @@ python tests/test_core.py                   # tests
 ## Roadmap
 
 - [x] Phase 1: installable package, `setup`/`doctor`/`embed` CLI, your-own-EEG module
-- [ ] English UI
+- [x] English UI (Turkish kept as an option)
 - [ ] Multi-dataset benchmark through MOABB, with a public results table
 - [ ] Full 105-subject run on GPU
 - [ ] Live EEG (LSL / BrainFlow: OpenBCI, Muse) driving the robot

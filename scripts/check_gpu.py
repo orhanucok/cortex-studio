@@ -17,7 +17,7 @@ import torch  # noqa: E402
 from cortex import system  # noqa: E402
 
 info = system.gpu_status()
-print(f"GPU (nvidia-smi): {info.get('name')} · sürücü {info.get('driver')} · sürücü CUDA {info.get('driver_cuda')}")
+print(f"GPU (nvidia-smi): {info.get('name')} · driver {info.get('driver')} · driver CUDA {info.get('driver_cuda')}")
 print(f"PyTorch: {torch.__version__} · CUDA derlemesi {torch.version.cuda} · mimariler {torch.cuda.get_arch_list()}")
 if not torch.cuda.is_available():
     try:
@@ -25,17 +25,17 @@ if not torch.cuda.is_available():
     except Exception as exc:
         print(f"CUDA KULLANILAMIYOR: {exc}")
     if torch.version.cuda:
-        print(f"→ PyTorch CUDA {torch.version.cuda} için derlenmiş; NVIDIA sürücüsünü güncelleyin (R595 veya üstü).")
+        print(f"→ PyTorch is a CUDA {torch.version.cuda} build; update the NVIDIA driver (R595 or newer).")
     sys.exit(1)
 
 cap = torch.cuda.get_device_capability(0)
-print(f"CUDA DOĞRULANDI: {torch.cuda.get_device_name(0)} · compute {cap[0]}.{cap[1]}")
+print(f"CUDA VERIFIED: {torch.cuda.get_device_name(0)} · compute {cap[0]}.{cap[1]}")
 
 # 1) numerical check: GPU matmul equals CPU matmul
 a = torch.randn(2048, 2048, generator=torch.Generator().manual_seed(0))
 ref = a @ a
 gpu = (a.cuda() @ a.cuda()).cpu()
-print(f"matmul GPU vs CPU maks. göreli fark: {((gpu - ref).abs().max() / ref.abs().max()).item():.2e}")
+print(f"matmul GPU vs CPU max relative difference: {((gpu - ref).abs().max() / ref.abs().max()).item():.2e}")
 
 # 2) Universal Brain: same real EEG windows on CPU and GPU
 from cortex import data, ub  # noqa: E402
@@ -58,5 +58,5 @@ diff = np.abs(toks["cpu"] - toks["cuda"]).max() / np.abs(toks["cpu"]).max()
 cos = float((toks["cpu"].ravel() @ toks["cuda"].ravel()) / (np.linalg.norm(toks["cpu"]) * np.linalg.norm(toks["cuda"])))
 print(f"UB embedding (S001 R04, 4 pencere, processor dahil): CPU {times['cpu'] * 1000:.0f} ms/pencere · "
       f"GPU {times['cuda'] * 1000:.0f} ms/pencere")
-print(f"UB CPU vs GPU: maks. göreli fark {diff:.2e} · kosinüs benzerliği {cos:.6f}")
-print(f"GPU belleği (tepe): {torch.cuda.max_memory_allocated() / 1e6:.0f} MB")
+print(f"UB CPU vs GPU: max relative difference {diff:.2e} · cosine similarity {cos:.6f}")
+print(f"GPU memory (peak): {torch.cuda.max_memory_allocated() / 1e6:.0f} MB")

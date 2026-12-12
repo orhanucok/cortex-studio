@@ -6,6 +6,8 @@ import plotly.graph_objects as go
 import plotly.io as pio
 import streamlit as st
 
+from .i18n import T
+
 ACCENT = "#4FD1C5"
 COLORS = ["#4FD1C5", "#F6AD55", "#9F7AEA", "#F56565", "#63B3ED", "#68D391", "#ED64A6", "#A0AEC0"]
 CLASS_COLORS = {"left_hand": "#63B3ED", "right_hand": "#F6AD55", "both_hands": "#9F7AEA",
@@ -52,8 +54,13 @@ def setup() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
 
 
-def hero(title: str, subtitle: str, badges: list[tuple[str, str]] | None = None) -> None:
-    html = "".join(f'<span class="cx-badge cx-{kind}">{text}</span>' for kind, text in (badges or []))
+def _text(text) -> str:
+    """A plain string, or an (english, turkish) pair read in the current language."""
+    return T(*text) if isinstance(text, tuple) else text
+
+
+def hero(title: str, subtitle: str, badges: list[tuple] | None = None) -> None:
+    html = "".join(f'<span class="cx-badge cx-{kind}">{_text(text)}</span>' for kind, text in (badges or []))
     st.markdown(f'<div class="cx-hero"><h1>{title}</h1><p>{subtitle}</p><div style="margin-top:6px">{html}</div></div>',
                 unsafe_allow_html=True)
 
@@ -70,12 +77,12 @@ def badge(text: str, kind: str = "real") -> str:
 def tag(pair: tuple[str, str]) -> str:
     """Badge HTML from a (kind, text) pair such as REAL / SYNTH / PLANNED."""
     kind, text = pair
-    return badge(text, kind)
+    return badge(_text(text), kind)
 
 
-REAL = ("real", "GERÇEK VERİ")
-SYNTH = ("synth", "SENTETİK SİMÜLASYON")
-PLANNED = ("plan", "PLANLANAN ARAŞTIRMA")
+REAL = ("real", ("REAL DATA", "GERÇEK VERİ"))
+SYNTH = ("synth", ("SYNTHETIC SIMULATION", "SENTETİK SİMÜLASYON"))
+PLANNED = ("plan", ("PLANNED RESEARCH", "PLANLANAN ARAŞTIRMA"))
 
 
 def fig_layout(fig, height=360, **kw):
@@ -89,7 +96,7 @@ def plot(fig, **kw):
 
 
 def provenance(text: str) -> None:
-    st.caption(f"Kaynak: {text}")
+    st.caption(T(f"Source: {text}", f"Kaynak: {text}"))
 
 
 def dataset_ready() -> bool:
@@ -102,9 +109,12 @@ def dataset_ready() -> bool:
 def setup_hint() -> None:
     from . import paths
 
-    st.warning(
+    st.warning(T(
+        f"**PhysioNet EEGMMIDB not found** (`{paths.EEGMMIDB_DIR}`). This page needs real data. "
+        "To install it, run `python -m cortex setup` in a terminal (default: 10 subjects, ~200 MB), "
+        "or point `CORTEX_EEGMMIDB` to an existing folder. "
+        "The **Your EEG** page works without the dataset, with your own EDF/BDF/FIF file.",
         f"**PhysioNet EEGMMIDB bulunamadı** (`{paths.EEGMMIDB_DIR}`). Bu sayfa gerçek veri ister. "
         "Kurulum için terminalde: `python -m cortex setup` (varsayılan: 10 katılımcı, ~200 MB), "
         "ya da mevcut klasörünüzü `CORTEX_EEGMMIDB` ile gösterin. "
-        "**Your EEG** sayfası kendi EDF/BDF/FIF dosyanızla veri seti olmadan da çalışır."
-    )
+        "**Your EEG** sayfası kendi EDF/BDF/FIF dosyanızla veri seti olmadan da çalışır."))

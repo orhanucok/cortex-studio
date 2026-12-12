@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 from . import paths
+from .i18n import BiDict, T
 
 SFREQ = 160.0
 WINDOW_S = 4.0
@@ -32,16 +33,16 @@ MI_HANDS_FEET = (6, 10, 14)
 MI_RUNS = tuple(sorted(MI_LEFT_RIGHT + MI_HANDS_FEET))
 ME_LEFT_RIGHT = (3, 7, 11)
 ME_HANDS_FEET = (5, 9, 13)
-BASELINE_RUNS = {1: "Göz açık dinlenme", 2: "Göz kapalı dinlenme"}
+BASELINE_RUNS = BiDict({1: ("Eyes-open rest", "Göz açık dinlenme"), 2: ("Eyes-closed rest", "Göz kapalı dinlenme")})
 
 CLASS_NAMES = ("left_hand", "right_hand", "both_hands", "both_feet")
-CLASS_TR = {
-    "left_hand": "Sol el",
-    "right_hand": "Sağ el",
-    "both_hands": "İki el",
-    "both_feet": "İki ayak",
-    "rest": "Dinlenme (T0)",
-}
+CLASS_TR = BiDict({  # display names in the current UI language
+    "left_hand": ("Left hand", "Sol el"),
+    "right_hand": ("Right hand", "Sağ el"),
+    "both_hands": ("Both hands", "İki el"),
+    "both_feet": ("Both feet", "İki ayak"),
+    "rest": ("Rest (T0)", "Dinlenme (T0)"),
+})
 REST = -1
 
 # Known problematic recordings (different sampling rate / trial timing). NeuralBench's
@@ -52,8 +53,9 @@ KNOWN_BAD = {88, 92, 100, 104}
 def run_description(run: int) -> str:
     if run in BASELINE_RUNS:
         return BASELINE_RUNS[run]
-    kind = "Hayal" if run in MI_RUNS else "Gerçek hareket"
-    pair = "Sol/Sağ el" if run in MI_LEFT_RIGHT + ME_LEFT_RIGHT else "İki el/İki ayak"
+    kind = T("Imagery", "Hayal") if run in MI_RUNS else T("Real movement", "Gerçek hareket")
+    pair = (T("Left/right hand", "Sol/Sağ el") if run in MI_LEFT_RIGHT + ME_LEFT_RIGHT
+            else T("Both hands/both feet", "İki el/İki ayak"))
     return f"{kind} — {pair}"
 
 
@@ -136,7 +138,7 @@ def check_subject(subject: int) -> SubjectCheck:
     for run in MI_RUNS:
         path = edf_path(subject, run)
         if not path.is_file():
-            reasons.append(f"R{run:02d} yok")
+            reasons.append(f"R{run:02d} missing")
             continue
         raw = read_raw(subject, run, preload=False)
         sfreqs.add(raw.info["sfreq"])
@@ -146,20 +148,20 @@ def check_subject(subject: int) -> SubjectCheck:
         n_task += len(task)
         n_rest += int((ev.is_rest & ev.complete).sum())
         if len(task) < 14:
-            reasons.append(f"R{run:02d}: {len(task)} görev denemesi")
+            reasons.append(f"R{run:02d}: {len(task)} task trials")
         short = ev[~ev.is_rest & (ev.duration < WINDOW_S)]
         if len(short):
-            reasons.append(f"R{run:02d}: {len(short)} deneme < {WINDOW_S}s")
+            reasons.append(f"R{run:02d}: {len(short)} trials < {WINDOW_S}s")
     if subject in KNOWN_BAD:
-        reasons.append("bilinen sorunlu kayıt (NeuralBench/MOABB dışlıyor)")
+        reasons.append("known problematic recording (excluded by NeuralBench/MOABB)")
     if sfreqs and sfreqs != {SFREQ}:
-        reasons.append(f"örnekleme hızı {sorted(sfreqs)}")
+        reasons.append(f"sampling rate {sorted(sfreqs)}")
     if nchs and nchs != {64}:
-        reasons.append(f"kanal sayısı {sorted(nchs)}")
+        reasons.append(f"channel count {sorted(nchs)}")
     return SubjectCheck(
         subject=subject,
         eligible=not reasons,
-        reason="; ".join(reasons) or "uygun",
+        reason="; ".join(reasons) or "eligible",
         sfreq=min(sfreqs) if sfreqs else float("nan"),
         n_channels=max(nchs) if nchs else 0,
         n_task_trials=n_task,
@@ -170,7 +172,7 @@ def check_subject(subject: int) -> SubjectCheck:
 def eligibility_cache():
     """One cache per dataset folder, so switching folders never reuses a stale table."""
     key = hashlib.md5(str(paths.EEGMMIDB_DIR).encode()).hexdigest()[:8]
-    return paths.CACHE / f"eligibility_{key}.csv"
+    return paths.CACHE / f"eligibility_v2_{key}.csv"  # v2: English reasons
 
 
 def eligibility_table(refresh: bool = False) -> pd.DataFrame:

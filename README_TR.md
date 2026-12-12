@@ -61,6 +61,8 @@ python -m cortex embed kayit.edf        # kendi kaydınız -> kayit.ub.npz
 
 Sentetik her şey arayüzde turuncu **SENTETİK SİMÜLASYON** rozetiyle işaretlidir.
 
+Arayüz varsayılan olarak İngilizcedir. Türkçe için kenar çubuğundaki **EN / TR** düğmesini kullanın, adrese `?lang=tr` ekleyin (ör. `http://localhost:8501/?lang=tr`) ya da `CORTEX_LANG=tr` ortam değişkenini ayarlayın.
+
 ## Deneyi yeniden üretmek
 
 ```powershell

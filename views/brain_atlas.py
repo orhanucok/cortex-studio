@@ -5,8 +5,10 @@ import streamlit as st
 from plotly.subplots import make_subplots
 
 from cortex import data, spectral, ui
+from cortex.i18n import T
 
-ui.hero("Brain Atlas", "Standart 10-05 elektrot konumları, 2B skalp topografisi ve 3B görünüm.", [ui.REAL])
+ui.hero("Brain Atlas", T("Standard 10-05 electrode positions, 2D scalp topography and a 3D view.",
+                        "Standart 10-05 elektrot konumları, 2B skalp topografisi ve 3B görünüm."), [ui.REAL])
 
 pos = data.channel_positions()
 
@@ -16,7 +18,7 @@ def _elig():
     return data.eligibility_table()
 
 
-@st.cache_data(max_entries=8, show_spinner="Pencereler yükleniyor…")
+@st.cache_data(max_entries=8, show_spinner=T("Loading windows…", "Pencereler yükleniyor…"))
 def class_band_power(subject, band):
     X, meta = data.cached_epochs(subject, "broad")
     f, p = spectral.psd(X, data.SFREQ)
@@ -47,7 +49,8 @@ def topo(values, title, colorscale="RdBu_r", symmetric=True, unit=""):
     return fig
 
 
-tab_map, tab_topo, tab_3d = st.tabs(["Elektrot haritası", "2B topografi (ERD/ERS)", "3B görünüm"])
+tab_map, tab_topo, tab_3d = st.tabs([T("Electrode map", "Elektrot haritası"), T("2D topography (ERD/ERS)", "2B topografi (ERD/ERS)"),
+                                     T("3D view", "3B görünüm")])
 
 with tab_map:
     groups = {"Fp/AF": "#F56565", "F": "#F6AD55", "FC/FT": "#ECC94B", "C/T": "#4FD1C5", "CP/TP": "#63B3ED",
@@ -71,19 +74,23 @@ with tab_map:
     fig.update_layout(shapes=head_shapes(r), xaxis=dict(visible=False, scaleanchor="y"), yaxis=dict(visible=False),
                       legend=dict(orientation="h"))
     ui.plot(ui.fig_layout(fig, 620))
-    st.dataframe(pos.assign(bölge=reg).round(4), hide_index=True, height=240)
-    st.caption("Konumlar MNE `standard_1005` montajından (baş koordinatı, metre). Universal Brain bu konumları "
-               "MNI305 uzayına dönüştürerek kanal kimliği olarak kullanır.")
+    st.dataframe(pos.assign(**{T("region", "bölge"): reg}).round(4), hide_index=True, height=240)
+    st.caption(T("Positions from MNE's `standard_1005` montage (head frame, metres). Universal Brain maps them "
+                 "to MNI305 space and uses them as channel identity.",
+                 "Konumlar MNE `standard_1005` montajından (baş koordinatı, metre). Universal Brain bu konumları "
+                 "MNI305 uzayına dönüştürerek kanal kimliği olarak kullanır."))
 
 with tab_topo:
     elig = _elig()
     cc = st.columns(3)
-    subject = cc[0].selectbox("Katılımcı", elig[elig.eligible].subject.tolist(), format_func=data.subject_id)
-    band = cc[1].selectbox("Bant", list(spectral.BANDS), index=2)
-    mode = cc[2].radio("Gösterim", ["ERD/ERS (görev vs dinlenme, %)", "Mutlak güç (dB)"])
+    subject = cc[0].selectbox(T("Subject", "Katılımcı"), elig[elig.eligible.astype(bool)].subject.tolist(), format_func=data.subject_id)
+    band = cc[1].selectbox(T("Band", "Bant"), list(spectral.BANDS), index=2)
+    mode = cc[2].radio(T("Display", "Gösterim"), ["erd", "abs"],
+                       format_func=lambda k: T("ERD/ERS (task vs rest, %)", "ERD/ERS (görev vs dinlenme, %)") if k == "erd"
+                       else T("Absolute power (dB)", "Mutlak güç (dB)"))
     bp, meta = class_band_power(subject, band)
     rest = bp[meta.is_rest.astype(bool).to_numpy()].mean(0)
-    erd = mode.startswith("ERD")
+    erd = mode == "erd"
     vals = []
     for k in range(4):
         task = bp[(meta.label.astype(int) == k).to_numpy()].mean(0)
@@ -108,13 +115,18 @@ with tab_topo:
                                      colorbar=dict(title="%" if erd else "dB", thickness=12)),
                       showlegend=False)
     ui.plot(ui.fig_layout(fig, 400, margin=dict(l=5, r=5, t=40, b=5)))
-    st.caption(f"{data.subject_id(subject)} · altı hayal koşusundaki tüm 4 s pencereler · {band} bandı. "
-               "ERD (negatif, mavi) beklenen motor korteks aktivasyonudur: sol el hayalinde sağ hemisfer (C4), "
-               "sağ elde sol hemisfer (C3). Dinlenme referansı aynı koşulardaki T0 pencereleridir.")
+    st.caption(T(f"{data.subject_id(subject)} · all 4 s windows of the six imagery runs · {band} band. "
+                 "ERD (negative, blue) is the expected motor-cortex activation: right hemisphere (C4) for the left "
+                 "hand, left hemisphere (C3) for the right hand. The rest reference is the T0 windows of the same runs.",
+                 f"{data.subject_id(subject)} · altı hayal koşusundaki tüm 4 s pencereler · {band} bandı. "
+                 "ERD (negatif, mavi) beklenen motor korteks aktivasyonudur: sol el hayalinde sağ hemisfer (C4), "
+                 "sağ elde sol hemisfer (C3). Dinlenme referansı aynı koşulardaki T0 pencereleridir."))
 
 with tab_3d:
-    metric = st.radio("Renk", ["Bölge", "Seçili katılımcının ERD'si (sağ el, %)"], horizontal=True)
-    if metric == "Bölge":
+    metric = st.radio(T("Colour", "Renk"), ["region", "erd"], horizontal=True,
+                      format_func=lambda k: T("Region", "Bölge") if k == "region"
+                      else T("Selected subject's ERD (right hand, %)", "Seçili katılımcının ERD'si (sağ el, %)"))
+    if metric == "region":
         color = [list(groups).index(g) for g in pos.ch.map(region)]
         cs, cb = "Turbo", None
     else:
@@ -137,5 +149,7 @@ with tab_3d:
     fig.update_layout(scene=dict(xaxis=dict(visible=False), yaxis=dict(visible=False), zaxis=dict(visible=False),
                                  aspectmode="data", bgcolor="rgba(0,0,0,0)"), showlegend=False)
     ui.plot(ui.fig_layout(fig, 640))
-    st.caption("Elektrotlar gerçek montaj koordinatlarıdır; kafa yüzeyi yalnızca yön göstermek için çizilmiş "
-               "şematik bir elipsoittir (anatomik MR değildir).")
+    st.caption(T("Electrodes are real montage coordinates; the head surface is a schematic ellipsoid drawn only "
+                 "for orientation (not an anatomical MRI).",
+                 "Elektrotlar gerçek montaj koordinatlarıdır; kafa yüzeyi yalnızca yön göstermek için çizilmiş "
+                 "şematik bir elipsoittir (anatomik MR değildir)."))

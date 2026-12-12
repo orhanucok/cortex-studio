@@ -27,7 +27,7 @@ def main() -> None:
     a = p.parse_args()
     subjects = a.subjects or data.eligible_subjects(None if a.all else a.n)
     model = ub.get_model()
-    print(f"Universal Brain Base yüklendi: {model.load_seconds:.1f}s, cihaz={model.device}", flush=True)
+    print(f"Universal Brain loaded: {model.load_seconds:.1f}s, device={model.device}", flush=True)
     t0 = time.perf_counter()
     for k, s in enumerate(subjects, 1):
         t = time.perf_counter()
