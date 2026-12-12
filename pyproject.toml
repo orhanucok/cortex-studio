@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cortex-studio"
+version = "0.1.0"
+description = "Open research workbench for brain foundation models: run Meta's Universal Brain on real EEG, compare it with classical decoders, check leakage, and explore your own recordings."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Cortex Studio contributors" }]
+keywords = ["eeg", "bci", "brain-computer-interface", "foundation-model", "neuroscience", "motor-imagery", "streamlit"]
+classifiers = [
+  "Programming Language :: Python :: 3.12",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+  # Meta's package (MIT code); its weights are CC BY-NC 4.0 and are downloaded separately.
+  "universal-brain @ git+https://github.com/facebookresearch/universal-brain",
+  "torch>=2.4",
+  "mne>=1.8",
+  "numpy",
+  "pandas",
+  "scipy",
+  "scikit-learn>=1.5",
+  "streamlit>=1.40",
+  "plotly>=5.20",
+  "snntorch>=0.9",
+  "braindecode>=0.8",
+  "umap-learn",
+  "matplotlib",
+  "psutil",
+  "joblib",
+  "huggingface_hub",
+]
+
+[project.optional-dependencies]
+live = ["pylsl"]  # live EEG stream for the robot (Lab Streaming Layer)
+dev = ["pytest>=8"]
+
+[project.scripts]
+cortex = "cortex.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/orhanucok/cortex-studio"
+
+[tool.setuptools]
+packages = ["cortex"]

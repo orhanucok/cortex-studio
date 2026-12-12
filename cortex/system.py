@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -50,15 +51,20 @@ def ram_status() -> dict:
 
 
 def model_status() -> dict:
-    cfg = json.loads(paths.MODEL_CONFIG.read_text()) if paths.MODEL_CONFIG.is_file() else {}
+    local = paths.MODEL_IS_LOCAL
+    cfg = json.loads(paths.MODEL_CONFIG.read_text()) if local and paths.MODEL_CONFIG.is_file() else {}
     ck = cfg.get("checkpoint", {})
+    weights = paths.MODEL_WEIGHTS if local else None
     return dict(
-        weights_present=paths.MODEL_WEIGHTS.is_file(),
-        weights_mb=paths.MODEL_WEIGHTS.stat().st_size / 1e6 if paths.MODEL_WEIGHTS.is_file() else 0,
+        model=str(paths.MODEL),
+        local=local,
+        label=paths.MODEL_LABEL,
+        weights_present=bool(weights and weights.is_file()),
+        weights_mb=weights.stat().st_size / 1e6 if weights and weights.is_file() else 0,
         n_parameters=ck.get("n_parameters"),
         by_module=ck.get("n_parameters_by_module", {}),
         global_step=ck.get("global_step"),
-        source_present=(paths.SOURCE_DIR / "universal_brain").is_dir(),
+        source_present=importlib.util.find_spec("universal_brain") is not None,
     )
 
 

@@ -13,6 +13,7 @@ Design rules (see RESEARCH_LOG.md):
 from __future__ import annotations
 
 import functools
+import hashlib
 import re
 from dataclasses import dataclass
 
@@ -166,10 +167,16 @@ def check_subject(subject: int) -> SubjectCheck:
     )
 
 
+def eligibility_cache():
+    """One cache per dataset folder, so switching folders never reuses a stale table."""
+    key = hashlib.md5(str(paths.EEGMMIDB_DIR).encode()).hexdigest()[:8]
+    return paths.CACHE / f"eligibility_{key}.csv"
+
+
 def eligibility_table(refresh: bool = False) -> pd.DataFrame:
-    """Eligibility of every subject folder, cached in cache/eligibility.csv."""
+    """Eligibility of every subject folder, cached in cache/eligibility_<folder hash>.csv."""
     paths.ensure_dirs()
-    cache = paths.CACHE / "eligibility.csv"
+    cache = eligibility_cache()
     if cache.is_file() and not refresh:
         return pd.read_csv(cache)
     table = pd.DataFrame([check_subject(s).__dict__ for s in list_subjects()])

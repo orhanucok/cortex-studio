@@ -183,3 +183,32 @@ istisna fırlatır; pilot hatasız tamamlandı). EOG koşusu düzeltilmiş kodla
 | Brian2 | Kullanılmadı (snnTorch + NumPy LIF yeterli) |
 | Within şeması modelleri | Diske kaydedilmiyor (yalnızca cross katları + deploy modelleri) |
 | Lisans | Model ağırlıkları CC BY-NC 4.0 → ticari kullanım yok; uygulamada gösteriliyor |
+
+## 10. Faz 1: paylaşılabilir hâle getirme (2026-12-12)
+
+- Repo kökü `CortexStudio/` klasörüne taşındı (git geçmişi korundu). Klonlayan kişi doğrudan `app.py`, `cortex/` ve `README.md` görür.
+- Yollar ayarlanabilir hâle geldi. Sıra: ortam değişkeni, `cortex.toml`, otomatik algılama, son olarak HF Hub (`base`).
+  - Eski yerleşim (stüdyo Universal Brain klasörünün içinde) değişmeden çalışır.
+- `python -m cortex setup | doctor | studio | embed` eklendi.
+  - `setup` modeli `weights/` altına indirir (CC BY-NC onayı ister) ve EEGMMIDB'yi MNE ile `data/` altına çeker.
+  - Test edildi: S002, 8 koşu, 17 MB, 32 s.
+  - Uygunluk önbelleği artık veri klasörüne göre ayrı tutuluyor.
+- **Your EEG** modülü (`cortex/userdata.py`):
+  - Desteklenen biçimler: EDF/BDF/FIF/GDF/SET.
+  - 10-05 kanal eşleme: önek/sonek temizliği, bipolar adın ilk elektrotu.
+  - Embedding, PCA, benzerlik haritası, npz/csv indirme.
+  - Annotation kontrolü: zamanda ardışık 5 blokla çapraz doğrulama + 100 permütasyon.
+    - S001 R04'te (30 pencere, 3 sınıf) dengeli doğruluk 0,277; permütasyon ortalaması 0,292; p = 0,61, yani şans düzeyinde.
+    - Tek kayıt ve sınıf başına 7-16 pencereyle bu beklenen bir sonuçtur. Genelleme iddiası değildir.
+- Paket ve dokümanlar:
+  - `pyproject.toml` (Apache-2.0 lisansı, `cortex` komutu), `requirements.txt`, `NOTICE`, `CONTRIBUTING.md`.
+  - İngilizce `README.md` ve `notebooks/quickstart.ipynb`.
+  - Pilot grafiği `scripts/make_readme_figures.py` ile kayıtlı sonuçlardan üretiliyor; yeniden hesaplama yapılmıyor.
+- Eksik bağımlılıklar paket tanımına eklendi: `braindecode` (EEGNet), `umap-learn`, `matplotlib`; `pylsl` isteğe bağlı (`[live]`).
+- Gözlem: pilde (Windows "Dengeli" güç planı) CPU matmul hızı yaklaşık 34 GFLOP/s'ye düştü ve UB encoder 4 pencere için 11-25 s sürdü.
+  - Şarjdayken ölçülen değer yaklaşık 355 ms/pencereydi.
+  - Gecikme ölçümleri şarjda yapılmalı.
+- Açık kalanlar:
+  - Arayüz Türkçe; İngilizce arayüz gerekiyor.
+  - Colab defteri repo herkese açık olmadan Colab'da denenemez.
+  - Tam 105 katılımcılı koşu yapılmadı.

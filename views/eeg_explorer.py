@@ -32,7 +32,8 @@ with st.sidebar:
     only_ok = st.toggle("Yalnızca uygun katılımcılar", True)
     subs = elig[elig.eligible].subject.tolist() if only_ok else elig.subject.tolist()
     subject = st.selectbox("Katılımcı", subs, format_func=data.subject_id)
-    run = st.selectbox("Koşu (run)", list(range(1, 15)), index=3,
+    runs = [r for r in range(1, 15) if data.edf_path(subject, r).is_file()]  # setup may skip runs
+    run = st.selectbox("Koşu (run)", runs, index=runs.index(4) if 4 in runs else 0,
                        format_func=lambda r: f"R{r:02d} · {data.run_description(r)}")
     st.markdown("#### Filtre")
     band = st.select_slider("Bant geçiren (Hz)", options=[0, 0.5, 1, 4, 8, 13, 30, 40, 45, 60, 79],

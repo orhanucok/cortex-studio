@@ -17,12 +17,17 @@ def _elig():
 
 
 gpu, ram, model = _gpu(), system.ram_status(), system.model_status()
-elig = _elig()
+ready = ui.dataset_ready()
+elig = _elig() if ready else pd.DataFrame(columns=["subject", "eligible", "reason", "sfreq", "n_task_trials"])
 
 c = st.columns(4)
 with c[0]:
-    ui.card("Universal Brain Base", f"{model['n_parameters'] / 1e6:.0f}M parametre" if model["n_parameters"] else "—",
-            f"model.safetensors {model['weights_mb']:.0f} MB · adım {model['global_step']}")
+    if model["local"]:
+        ui.card("Universal Brain", f"{model['n_parameters'] / 1e6:.0f}M parametre" if model["n_parameters"] else "—",
+                f"yerel · model.safetensors {model['weights_mb']:.0f} MB · adım {model['global_step']}")
+    else:
+        ui.card("Universal Brain", f"universal-brain-{model['model']}",
+                "Hugging Face Hub · ilk kullanımda indirilir")
 with c[1]:
     if gpu.get("driver_ok"):
         ui.card("GPU (sürücü)", gpu["name"].replace("NVIDIA GeForce ", ""),
@@ -53,11 +58,13 @@ elif gpu.get("torch_cuda_available"):
                f"matmul testi {'geçti' if gpu.get('cuda_matmul_ok') else 'BAŞARISIZ'}")
 
 st.subheader("Veri setleri")
+if not ready:
+    ui.setup_hint()
 c = st.columns(4)
 with c[0]:
     ui.card("PhysioNet EEGMMIDB", f"{len(elig)} katılımcı", f"{len(list(paths.EEGMMIDB_DIR.rglob('*.edf')))} EDF dosyası")
 with c[1]:
-    ui.card("Uygun katılımcı", f"{int(elig.eligible.sum())}", "160 Hz · 64 kanal · 6 hayal koşusu tam")
+    ui.card("Uygun katılımcı", f"{int(elig.eligible.astype(bool).sum())}", "160 Hz · 64 kanal · 6 hayal koşusu tam")
 with c[2]:
     ui.card("MNE Sample", "Var" if paths.MNE_SAMPLE.is_dir() else "Yok", str(paths.MNE_SAMPLE.name))
 with c[3]:
@@ -65,7 +72,7 @@ with c[3]:
     ui.card("Embedding önbelleği", f"{len(cached)} katılımcı", f"{system.dir_size_mb(paths.EMBED_CACHE):.0f} MB · cache/embeddings")
 
 with st.expander("Dışlanan katılımcılar ve nedenleri"):
-    st.dataframe(elig[~elig.eligible][["subject", "reason", "sfreq", "n_task_trials"]], hide_index=True)
+    st.dataframe(elig[~elig.eligible.astype(bool)][["subject", "reason", "sfreq", "n_task_trials"]], hide_index=True)
 
 st.subheader("Deneyler")
 runs = experiment.list_runs()

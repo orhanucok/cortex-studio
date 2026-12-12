@@ -1,5 +1,6 @@
-"""Universal Brain Base (local checkpoint) through its own API: ``load_processor`` and
-``load_encoder`` from ``source/universal_brain``. No re-implementation of the model.
+"""Universal Brain (a local release folder or a released size from the Hugging Face Hub,
+see ``paths.MODEL``) through its own API: ``load_processor`` and ``load_encoder`` from the
+``universal_brain`` package. No re-implementation of the model.
 
 Tokens come out as (windows, channels x 8 time patches, 768) for a 4 s window; the
 token axis is channel-major (verified: named dims ('batch', 'space', 'time', 'hidden')).
@@ -56,8 +57,8 @@ def get_model() -> UBModel:
             from universal_brain import load_encoder, load_processor
 
             start = time.perf_counter()
-            processor = load_processor(paths.MODEL_DIR, device="eeg")
-            encoder = load_encoder(paths.MODEL_DIR, device="eeg", progress=False)
+            processor = load_processor(paths.MODEL, device="eeg")
+            encoder = load_encoder(paths.MODEL, device="eeg", progress=False)
             device = compute_device()
             encoder = encoder.to(device).eval().requires_grad_(False)  # frozen; never toggle global grad mode
             _model = UBModel(processor, encoder, device, time.perf_counter() - start)
@@ -121,7 +122,7 @@ def embed_subject(subject: int, channel_set: str = "all", force: bool = False, l
         window_s=data.WINDOW_S,
         device=get_model().device,
         seconds_per_window=enc_seconds / max(n_windows, 1),
-        model="Universal Brain Base (local, config.json + model.safetensors)",
+        model=paths.MODEL_LABEL,
         created=time.strftime("%Y-%m-%d %H:%M:%S"),
     )
     np.savez(

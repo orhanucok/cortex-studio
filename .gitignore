@@ -1,21 +1,28 @@
-# Bu depo yalnızca Cortex Studio kodunu, sonuç tablolarını ve belgelerini içerir.
-# Universal Brain ağırlıkları (CC BY-NC 4.0, Meta), kaynak kodu, EEGMMIDB verisi, .venv ve
-# önbellekler bilerek dışarıda bırakılır — yerelde kalırlar, README_TR.md nasıl kurulacağını anlatır.
+# Local settings and large or regenerable files: never committed.
+cortex.toml
+.venv/
+venv/
+weights/
+data/
+cache/
+models/
+results/*.log
+results/figures/
+*.ub.npz
 
-/*
-!/.gitignore
-!/README_TR.md
-!/RESEARCH_LOG.md
-!/RUN_STUDIO.bat
-!/CortexStudio/
+# Model and dataset files must not be committed even by accident
+# (Universal Brain weights are CC BY-NC 4.0; users download them themselves).
+*.safetensors
+*.edf
+*.edf.event
+*.fif
+*.npy
 
-# UB embedding önbelleği (~1.1 GB) ve eğitilmiş modeller (scripts/run_pilot.py ile yeniden üretilir)
-/CortexStudio/cache/
-/CortexStudio/models/
-# yerel araç ayarları ve yerel yollar içeren çalışma günlükleri
-/CortexStudio/.claude/
-/CortexStudio/results/*.log
-
+.claude/
 __pycache__/
 *.py[cod]
+*.egg-info/
+build/
+dist/
 .pytest_cache/
+.ipynb_checkpoints/

@@ -120,7 +120,11 @@ with tab_distill:
     steps = cc[2].select_slider("Zaman adımı T", [4, 8, 16, 32], value=16)
     alpha = cc[3].slider("α (KD ağırlığı)", 0.0, 1.0, 0.5)
     epochs = cc[4].slider("Epoch", 10, 150, 60, 10)
-    if st.button("Damıtmayı eğit", type="primary"):
+    if not (experiment.paths.STUDIO / res["model_dir"]).is_dir():
+        from cortex import robot
+
+        st.info(robot.MISSING_MODELS)
+    elif st.button("Damıtmayı eğit", type="primary"):
         import joblib
 
         from cortex.experiment import cross_folds

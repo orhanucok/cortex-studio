@@ -24,6 +24,7 @@ pages = {
         st.Page(V / "dashboard.py", title="Dashboard", icon=":material/dashboard:", default=True),
     ],
     "Veri & Model": [
+        st.Page(V / "your_eeg.py", title="Your EEG", icon=":material/upload_file:"),
         st.Page(V / "eeg_explorer.py", title="EEG Explorer", icon=":material/monitor_heart:"),
         st.Page(V / "brain_atlas.py", title="Brain Atlas", icon=":material/neurology:"),
         st.Page(V / "ub_lab.py", title="Universal Brain Lab", icon=":material/hub:"),
@@ -42,10 +43,14 @@ pages = {
 
 with st.sidebar:
     st.markdown("### 🧠 Cortex Studio")
-    st.caption("NeuroAI araştırma platformu · Universal Brain Base (yerel)")
+    st.caption("NeuroAI araştırma platformu · Universal Brain")
 
 nav = st.navigation(pages)
-nav.run()
+if nav.title not in ("Dashboard", "Your EEG") and not ui.dataset_ready():
+    ui.hero(nav.title, "Bu modül PhysioNet EEGMMIDB verisiyle çalışır.")
+    ui.setup_hint()
+else:
+    nav.run()
 
 with st.sidebar:
     st.divider()

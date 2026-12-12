@@ -1,0 +1,25 @@
+Cortex Studio
+Copyright 2026 Cortex Studio contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Cortex Studio is an independent project. It is not affiliated with, endorsed by or
+sponsored by Meta Platforms, Inc. or PhysioNet.
+
+Third-party components and data, none of which are redistributed in this repository:
+
+- Universal Brain Model (facebookresearch/universal-brain): source code under the MIT
+  licence; model weights (facebook/universal-brain-*) under CC BY-NC 4.0, i.e. for
+  non-commercial use only. Users download the weights themselves and must follow that
+  licence. Cite: Banville et al., "Universal Brain Model: A unified architecture to
+  scale with human brain activity", 2026.
+- PhysioNet EEG Motor Movement/Imagery Dataset (EEGMMIDB), Open Data Commons
+  Attribution License v1.0. Cite: Schalk G. et al., "BCI2000: A General-Purpose
+  Brain-Computer Interface (BCI) System", IEEE TBME 51(6):1034-1043, 2004; and
+  Goldberger A. et al., "PhysioBank, PhysioToolkit, and PhysioNet", Circulation
+  101(23):e215-e220, 2000.
+- MNE-Python (BSD-3-Clause), PyTorch (BSD-style), scikit-learn (BSD-3-Clause),
+  Streamlit (Apache-2.0), Plotly (MIT), snnTorch (MIT): installed as dependencies.
+
+The pilot results in results/ were computed from EEGMMIDB with the Universal Brain
+Base weights. EEGMMIDB is part of that model's pretraining corpus; see RESEARCH_LOG.md.

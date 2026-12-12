@@ -90,3 +90,21 @@ def plot(fig, **kw):
 
 def provenance(text: str) -> None:
     st.caption(f"Kaynak: {text}")
+
+
+def dataset_ready() -> bool:
+    """EEGMMIDB is usable: subject 1's first imagery run (also the channel reference)."""
+    from . import paths
+
+    return (paths.EEGMMIDB_DIR / "S001" / "S001R04.edf").is_file()
+
+
+def setup_hint() -> None:
+    from . import paths
+
+    st.warning(
+        f"**PhysioNet EEGMMIDB bulunamadı** (`{paths.EEGMMIDB_DIR}`). Bu sayfa gerçek veri ister. "
+        "Kurulum için terminalde: `python -m cortex setup` (varsayılan: 10 katılımcı, ~200 MB), "
+        "ya da mevcut klasörünüzü `CORTEX_EEGMMIDB` ile gösterin. "
+        "**Your EEG** sayfası kendi EDF/BDF/FIF dosyanızla veri seti olmadan da çalışır."
+    )

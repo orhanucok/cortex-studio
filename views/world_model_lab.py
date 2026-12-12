@@ -40,7 +40,11 @@ else:
     res = experiment.load_run(runs[0])["result"]
     g = st.columns(3)
     subject = g[0].selectbox("Katılımcı", res["subjects"], format_func=data.subject_id)
-    clf, src = robot.replay_model(subject, "UB+LogReg", "4class", experiment.paths.STUDIO / res["model_dir"])
+    try:
+        clf, src = robot.replay_model(subject, "UB+LogReg", "4class", experiment.paths.STUDIO / res["model_dir"])
+    except FileNotFoundError as e:
+        st.info(str(e))
+        st.stop()
     trials = robot.replay_trials(subject, data.MI_RUNS, clf)
     k = g[1].number_input("Deneme", 0, len(trials) - 1, 0)
     row = trials.iloc[int(k)]

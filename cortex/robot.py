@@ -70,6 +70,10 @@ def step(state: RobotState, action: str, arena: Arena) -> RobotState:
 
 # ---------------------------------------------------------------- decoders for replay
 
+MISSING_MODELS = (
+    "Bu deneyin eğitilmiş sınıflandırıcıları bu bilgisayarda yok (models/ klasörü git'e girmez; "
+    "repoda yalnızca sonuç tabloları var). Yeniden eğitmek için: `python scripts/run_pilot.py`.")
+
 def latest_pilot_dir() -> Path | None:
     marker = paths.RESULTS / "latest.txt"
     if not marker.is_file():
@@ -84,6 +88,8 @@ def replay_model(subject: int, model_name: str = "UB+LogReg", task: str = "4clas
     model_dir = model_dir or latest_pilot_dir()
     if model_dir is None:
         raise FileNotFoundError("Kayıtlı pilot model yok; önce scripts/run_pilot.py çalıştırın.")
+    if not model_dir.is_dir():
+        raise FileNotFoundError(MISSING_MODELS)
     from .decoders import tag as _tag
 
     tag = _tag(model_name)

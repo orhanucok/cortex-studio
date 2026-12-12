@@ -1,117 +1,106 @@
-# Cortex Studio — NeuroAI araştırma platformu
+# Cortex Studio: beyin temel modelleri için açık araştırma laboratuvarı
 
-Cortex Studio, bu klasördeki **yerel Universal Brain Base** modelini (130M parametre, `model.safetensors` +
-`config.json`, `source/universal_brain` API'si) ve **PhysioNet EEGMMIDB** veri setini kullanan modüler bir
-araştırma uygulamasıdır. Görselleştirmenin ötesinde gerçek deneyler çalıştırır, sonuçları kaydeder ve
-makaleye hazır çıktılar üretir.
+Cortex Studio, Meta'nın [Universal Brain](https://github.com/facebookresearch/universal-brain) modelini
+gerçek EEG üzerinde çalıştıran yerel bir araştırma uygulamasıdır. Modeli klasik çözücülerle sızıntı
+kontrollü bölmelerde karşılaştırır ve kendi kayıtlarınızı modelden geçirmenizi sağlar.
+[English README](README.md) · [Araştırma günlüğü](RESEARCH_LOG.md)
 
-> **Lisans:** Universal Brain ağırlıkları **CC BY-NC 4.0** — ticari kullanım yoktur. Kaynak kodu MIT.
-> EEGMMIDB: ODC-By 1.0 (atıf gerekir: Schalk ve ark. 2004; Goldberger ve ark. 2000).
-> Bu yazılım klinik tanı veya bireysel karar için değildir.
+> **Resmî değildir.** Cortex Studio bağımsız bir projedir; Meta ile bağlantısı yoktur.
+> Modeli dağıtmaz: Universal Brain ağırlıklarını kullanıcı kendisi indirir. Ağırlıklar **CC BY-NC 4.0**
+> lisanslıdır, ticari kullanım yasaktır. Bizim kodumuz Apache-2.0'dır. EEGMMIDB ODC-By 1.0 lisanslıdır
+> (atıf: Schalk ve ark. 2004; Goldberger ve ark. 2000). Klinik kullanım için değildir.
 
-## Başlatma
+## Kurulum
 
-Masaüstündeki `UniversalBrain` klasöründe **`RUN_STUDIO.bat`** dosyasına çift tıklayın. Tarayıcı
-`http://localhost:8501` adresinde açılır. Elle başlatmak için:
+Python 3.12+ ve yaklaşık 1 GB disk alanı gerekir.
 
 ```powershell
-cd "$env:OneDrive\Desktop\UniversalBrain\CortexStudio"
-..\.venv\Scripts\python.exe -m streamlit run app.py
+git clone https://github.com/orhanucok/cortex-studio
+cd cortex-studio
+python -m venv .venv
+.venv\Scripts\activate
+pip install -e .
+python -m cortex setup     # model (CC BY-NC 4.0 onayı ister) + 10 EEGMMIDB katılımcısı
+python -m cortex doctor    # ortam kontrolü + tek gerçek pencere testi
+python -m cortex studio    # http://localhost:8501
+```
+
+Ya da `run_studio.bat` dosyasına çift tıklayın (macOS/Linux için `./run_studio.sh`).
+
+Ayarlar `cortex.toml` dosyasında tutulur ve ortam değişkenleri bu dosyayı geçersiz kılar:
+
+- `CORTEX_MODEL`: yerel bir klasör ya da `xtiny|tiny|small|base`
+- `CORTEX_EEGMMIDB`: veri seti klasörü
+- `CORTEX_DEVICE`: `cpu` veya `cuda`
+
+Universal Brain klasörünün içine kurulmuş eski yerleşim (`config.json` + `model.safetensors` + `files/`) otomatik tanınır.
+
+Diğer komutlar:
+
+```powershell
+python -m cortex setup --all            # 109 katılımcının tümü (~1,9 GB)
+python -m cortex setup --model tiny     # küçük model (200 MB), CPU'da daha hızlı
+python -m cortex embed kayit.edf        # kendi kaydınız -> kayit.ub.npz
 ```
 
 ## Modüller
 
 | Modül | Ne yapar | Veri |
 |---|---|---|
-| Dashboard | Model, GPU (sürücü + PyTorch CUDA ayrı ayrı), RAM, veri seti, önbellek ve deney durumu | gerçek |
-| EEG Explorer | Katılımcı/koşu seçimi, 64 kanal sinyal, zaman aralığı, filtre, PSD, koşula göre PSD, bant gücü | gerçek |
-| Brain Atlas | 10-05 elektrot haritası, sınıf başına ERD/ERS topografileri, 3B elektrot görünümü | gerçek (kafa yüzeyi şematik) |
-| Universal Brain Lab | Canlı embedding (EEGMMIDB veya MNE Sample), token heatmap, PCA/UMAP, siluet, kanal başına çözülebilirlik, RSA | gerçek |
-| Motor Decoder | CSP+LDA, EEGNet, UB+LogReg, UB+MLP karşılaştırması; karışıklık matrisleri; tek deneme tahmini | gerçek |
-| Robot Simulation | Gerçek sınıflandırıcı olasılıklarıyla hareket eden sanal robot; güven eşiği altında DUR; replay ve canlı mod ayrı | gerçek tahmin + sentetik fizik |
-| Neuromorphic Lab | LIF/sinaps ağı, raster ve membran potansiyeli; gerçek EEG'nin delta-spike kodlaması; UB→SNN damıtma | sentetik nöronlar + gerçek embedding |
-| Research Lab | Model tabloları, Wilcoxon testleri, sızıntı kontrolleri, BrainRobust eğrileri, araştırma hatları | gerçek |
-| Paper Lab | SVG/PDF/PNG şekiller, LaTeX tablo, CSV/JSON dışa aktarım | gerçek |
-| World Model Lab | WorldModel/Planner arayüzleri; öğrenilmiş dinamik + CEM-MPC referans hattı; EEG tahmininden hedef | sentetik ortam |
+| Your EEG | EDF/BDF/FIF/GDF/SET yükleme, 10-05 kanal eşleme, embedding, PCA, benzerlik haritası, permütasyonlu annotation kontrolü, npz/csv indirme | sizin dosyanız |
+| Dashboard | Model, GPU (sürücü ve PyTorch CUDA ayrı ayrı), RAM, veri seti, önbellek ve deney durumu | gerçek |
+| EEG Explorer | 64 kanal sinyal, filtre, PSD, bant gücü, olaylar | gerçek |
+| Brain Atlas | 10-05 elektrot haritası, ERD/ERS topografileri, 3B görünüm | gerçek |
+| Universal Brain Lab | Canlı embedding, token heatmap, PCA/UMAP, kanal başına ayrışabilirlik, RSA | gerçek |
+| Motor Decoder | CSP+LDA, EEGNet, UB+LogReg, UB+MLP; katılımcı-bağımsız ve katılımcıya özgü | gerçek |
+| Robot Simulation | Gerçek sınıflandırıcı olasılıklarıyla hareket eden robot; güven düşükse DUR | gerçek tahmin, sentetik fizik |
+| Research Lab | İstatistik, sızıntı denetimi, BrainRobust (4–64 elektrot), EOG kontrolü | gerçek |
+| Neuromorphic Lab | LIF ağları, gerçek EEG'nin spike kodlaması, UB→SNN damıtma | sentetik nöron, gerçek embedding |
+| Paper Lab | SVG/PDF/PNG şekiller, LaTeX tablo, CSV/JSON | gerçek |
+| World Model Lab | Planlayıcı arayüzleri ve oyuncak ortam | sentetik |
 
 Sentetik her şey arayüzde turuncu **SENTETİK SİMÜLASYON** rozetiyle işaretlidir.
 
-## Komut satırı
+## Deneyi yeniden üretmek
 
 ```powershell
-cd "$env:OneDrive\Desktop\UniversalBrain\CortexStudio"
-..\.venv\Scripts\python.exe scripts\embed.py --n 10          # pilot embedding önbelleği
-..\.venv\Scripts\python.exe scripts\embed.py --all           # 105 uygun katılımcının tümü
-..\.venv\Scripts\python.exe scripts\run_pilot.py             # pilot deney (10 katılımcı)
-..\.venv\Scripts\python.exe scripts\run_pilot.py --all --schemes cross   # ölçeklendirme
-..\.venv\Scripts\python.exe scripts\run_robust.py --n 10     # BrainRobust: 4/8/16/32/64 elektrot + ön kanalsız kontrol
-..\.venv\Scripts\python.exe tests\test_core.py               # testler
+python scripts\embed.py --n 10              # embedding önbelleği
+python scripts\run_pilot.py                 # pilot: 4 çözücü x 3 görev x 2 şema
+python scripts\run_pilot.py --all --schemes cross   # 105 uygun katılımcının tümü
+python scripts\run_robust.py --n 10         # BrainRobust + EOG kontrolü
+python scripts\make_readme_figures.py       # README grafiği
+python tests\test_core.py                   # testler
 ```
+
+Tasarımın özeti şöyle:
+
+- **Koşular:** R04/R08/R12 sol/sağ el, R06/R10/R14 iki el/iki ayak hayali.
+- **Pencereler:** ipucundan itibaren 4,0 s. T0 dinlenme hiçbir zaman motor etiketi almaz.
+- **Bölmeler:**
+  - Katılımcı-bağımsız: 5 kat; eğitim, doğrulama ve test kişileri birbirinden ayrık.
+  - Katılımcıya özgü: koşu çiftleriyle; bir koşu asla bölünmez.
+- **Hiperparametreler:** yalnızca doğrulama verisiyle seçilir.
+- **Uygunluk:** sorunlu kayıtlar (S088, S092, S100, S104) dışlanır, 105 uygun katılımcı kalır.
+
+Sonuçlar ve sınırlılıklar için bkz. `RESEARCH_LOG.md`. EEGMMIDB, Universal Brain'in ön eğitim verisinde yer
+aldığı için UB sonuçları iyimser bir üst sınır olarak okunmalıdır.
 
 ## Klasör yapısı
 
 ```
-CortexStudio/
-  app.py                 Streamlit girişi (çok sayfalı gezinme)
-  cortex/                çekirdek kütüphane
-    data.py              EEGMMIDB okuma, kanal standardizasyonu, etiketler, uygunluk, pencereler
-    channels.py          elektrot alt kümeleri (BrainRobust, EOG kontrolü)
-    ub.py                Universal Brain (yerel) sarmalayıcı + embedding önbelleği
-    decoders.py          CSP+LDA, EEGNet, UB+LogReg, UB+MLP
-    experiment.py        sızıntı kontrollü deney çerçevesi (katılımcı-bağımsız / katılımcıya özgü)
-    robot.py             robot kinematiği, karar kuralı, replay ve canlı (LSL) kaynakları
-    snn.py               LIF simülatörü, delta kodlama, NeuroDistill (snnTorch)
-    worldmodel.py        dünya modeli arayüzleri, nokta-kütle ortamı, CEM planlayıcı, araştırma hatları
-    paper.py             matplotlib yayın şekilleri, LaTeX tabloları
-    spectral.py, system.py, ui.py, paths.py
-  views/                 her modülün sayfası
-  scripts/               embed.py, run_pilot.py, run_robust.py
-  tests/test_core.py
-  cache/embeddings/      Universal Brain embedding önbelleği (S###_<kanal kümesi>.npz)
-  cache/epochs/          filtrelenmiş 4 s pencereler
-  results/<deney>/       results.json, summary.csv, folds.csv, predictions.csv, per_subject.csv
-  models/<deney>/        eğitilmiş sınıflandırıcılar (.joblib), kat haritaları
+app.py                 Streamlit girişi
+cortex/                çekirdek kütüphane (paths, data, ub, userdata, decoders, experiment, robot, snn, ...)
+cortex/cli.py          python -m cortex setup | doctor | studio | embed
+views/                 sayfalar
+scripts/               embed, run_pilot, run_robust, check_gpu, make_readme_figures
+notebooks/             quickstart.ipynb
+results/               pilot sonuç tabloları (repoda)
+cache/ models/ weights/ data/   yerel; git'e girmez
 ```
 
-## Deney tasarımı (özet)
+## GPU
 
-- **Koşular:** R04/R08/R12 sol–sağ el hayali; R06/R10/R14 iki el–iki ayak hayali. T0 dinlenme ayrı tutulur.
-- **Pencere:** ipucu başlangıcından itibaren 4,0 s (denemeler 4,1–4,2 s) — iki deneme aynı pencereye girmez.
-- **Kanallar:** `mne.datasets.eegbci.standardize` + `standard_1005` montajı (64 kanal, ör. `Fc5.` → `FC5`).
-- **Uygunluk:** 160 Hz, 64 kanal, 6 hayal koşusu tam; S088, S092, S100, S104 dışlandı → 105 uygun katılımcı.
-- **Değerlendirme:** (1) katılımcı-bağımsız 5 kat (eğitim / doğrulama / test kişileri ayrık), (2) katılımcıya özgü,
-  koşu çiftleri bazında 3 kat (bir koşu asla bölünmez). Hiperparametreler yalnız doğrulama verisinde seçilir.
-- **Metrikler:** doğruluk, dengeli doğruluk, makro F1, karışıklık matrisi, binom testi, sınıflandırıcı gecikmesi ve
-  Universal Brain tek pencere özellik gecikmesi.
-
-Ayrıntılar ve sonuçlar: `RESEARCH_LOG.md`.
-
-## GPU etkinleştirme (RTX 5070)
-
-**Durum (2026-12-11):** `.venv`'e PyTorch **`2.15.0+cu132`** (CUDA 13.2 derlemesi, `sm_120` = RTX 50 / Blackwell
-destekli) kuruldu. Sürüm aynı kaldı; yalnızca `torch` paketi değişti (`--no-deps`). Önceki ortamın yedeği:
-`CortexStudio\cache\pip_freeze_before_cuda.txt`.
-
-Neden cu132: `2.15.0`'ın tek CUDA derlemesi CUDA 13.2 içindir. `cu128` dizinindeki en yeni sürüm 2.11.0'dır ve
-ona inmek torchvision 0.29'u (torch ≥ 2.14 ister) bozardı.
-
-**Kalan adım — NVIDIA sürücüsü:** mevcut sürücü 573.22 yalnızca CUDA 12.8'i destekliyor; CUDA 13.x en az R580,
-CUDA 13.2 için NVIDIA'nın Linux karşılığı R595 dalı. Güncel sürücüyü NVIDIA App'ten veya
-https://www.nvidia.com/Download/index.aspx adresinden (RTX 5070 Laptop GPU) kurun, ardından doğrulayın:
-
-```powershell
-cd "$env:OneDrive\Desktop\UniversalBrain\CortexStudio"
-..\.venv\Scripts\python.exe scripts\check_gpu.py
-```
-
-Betik GPU'yu, matmul doğruluğunu ve aynı gerçek EEG pencerelerinde Universal Brain'in CPU/GPU çıktısını ve
-hızını karşılaştırır. Sürücü güncellenene kadar her şey CPU'da çalışmaya devam eder (testler 11/11 geçti).
-Kod cihazı otomatik seçer (`CORTEX_DEVICE=cpu` ile zorlanabilir). Not: `torchvision`/`torchaudio` CPU derlemeleri
-olarak kaldı — Cortex Studio bunların GPU işlemlerini kullanmıyor.
-
-Geri almak için:
-
-```powershell
-cd "$env:OneDrive\Desktop\UniversalBrain"
-.\.venv\Scripts\python.exe -m pip install --force-reinstall --no-deps torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-```
+PyTorch'un sürücünüze uygun CUDA derlemesini [pytorch.org](https://pytorch.org/get-started/locally/)
+adresinden `pip install -e .` komutundan **önce** kurun. RTX 50 serisi (Blackwell, sm_120) CUDA 12.8 veya üstünü ve bunu destekleyen bir sürücüyü ister.
+Doğrulamak için `python scripts/check_gpu.py` çalıştırın: betik GPU'yu ve aynı gerçek EEG pencerelerinde CPU/GPU çıktısını karşılaştırır. Kod cihazı otomatik seçer;
+CPU'yu zorlamak için `CORTEX_DEVICE=cpu` kullanın.

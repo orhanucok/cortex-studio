@@ -100,6 +100,37 @@ def test_world_model_plans_to_goal():
     assert np.linalg.norm(traj[-1, :2] - [1, 1]) < 0.3
 
 
+def test_userdata_channel_matching():
+    from cortex import userdata
+
+    cases = {"EEG Fp1-REF": "Fp1", "Fp1-F7": "Fp1", "Cz": "Cz", "Fc5.": "Fc5", "EEG T3-LE": "T3", "Oz-A1": "Oz"}
+    for name, want in cases.items():
+        assert userdata._clean(name) == want, (name, userdata._clean(name))
+    prep = userdata.prepare(data.read_raw(1, 4, preload=True))  # has positions already
+    assert len(prep.raw.ch_names) == 64 and not prep.dropped
+    import mne
+
+    raw = mne.io.read_raw_edf(data.edf_path(1, 4), preload=True, verbose="ERROR")  # 'Fc5.' names, no montage
+    prep = userdata.prepare(raw)
+    assert len(prep.raw.ch_names) == 64 and "FC5" in prep.raw.ch_names
+    labels = userdata.window_labels(raw, np.array([0.0, 4.2]), 4.0)
+    assert labels[0] == "T0" and labels[1] in ("T1", "T2")
+
+
+def test_cli_and_paths():
+    from cortex import cli, paths
+
+    assert cli._parse_subjects("1-3,7") == [1, 2, 3, 7]
+    try:
+        cli._parse_subjects("0-2")
+        raise AssertionError("subject 0 accepted")
+    except SystemExit:
+        pass
+    d = paths.describe()
+    assert d["eegmmidb_present"] and paths.EEGMMIDB_DIR.is_dir()
+    assert paths.MODEL in paths.SIZES or (paths.MODEL / "config.json").is_file()
+
+
 def test_universal_brain_embedding():
     from cortex import ub
 
