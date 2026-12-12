@@ -2,7 +2,8 @@
 see ``paths.MODEL``) through its own API: ``load_processor`` and ``load_encoder`` from the
 ``universal_brain`` package. No re-implementation of the model.
 
-Tokens come out as (windows, channels x 8 time patches, 768) for a 4 s window; the
+Tokens come out as (windows, channels x 8 time patches, hidden) for a 4 s window, with
+hidden = 768 for base (192 for tiny); the
 token axis is channel-major (verified: named dims ('batch', 'space', 'time', 'hidden')).
 The embedding cache keeps, per window:
 - ``chan``  (n, C, 768) float16: mean over time patches, one vector per electrode;
@@ -68,7 +69,7 @@ def get_model() -> UBModel:
 
 
 def embed_raw(raw, starts, duration: float = data.WINDOW_S, batch: int = 32):
-    """Tokens (n, C, T, 768) float32 numpy for windows of ``raw`` at ``starts`` (s)."""
+    """Tokens (n, C, T, hidden) float32 numpy for windows of ``raw`` at ``starts`` (s)."""
     import torch
 
     model = get_model()

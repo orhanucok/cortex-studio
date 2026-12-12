@@ -80,8 +80,21 @@ EEGMMIDB_DIR = _resolve_eegmmidb()
 MNE_SAMPLE = MNE_DATA / "MNE-sample-data"
 
 CACHE = STUDIO / "cache"
+
+
+def _size_of_model() -> str:
+    """Released size of MODEL: the name itself, or the size suffix of a local folder as
+    `setup` writes it (weights/universal-brain-tiny); the legacy local layout is base."""
+    name = MODEL.name if MODEL_IS_LOCAL else str(MODEL)
+    for size in sorted(SIZES, key=len, reverse=True):  # "xtiny" before "tiny"
+        if name == size or name.endswith(f"-{size}"):
+            return size
+    return "base"
+
+
 # Embeddings of a smaller released size never mix with the base model's.
-_size_tag = "" if MODEL_IS_LOCAL or MODEL == "base" else f"_{MODEL}"
+MODEL_SIZE = _size_of_model()
+_size_tag = "" if MODEL_SIZE == "base" else f"_{MODEL_SIZE}"
 EMBED_CACHE = CACHE / f"embeddings{_size_tag}"
 EPOCH_CACHE = CACHE / "epochs"
 RESULTS = STUDIO / "results"

@@ -12,7 +12,7 @@ kontrollü bölmelerde karşılaştırır ve kendi kayıtlarınızı modelden ge
 
 ## Kurulum
 
-Python 3.12+ ve yaklaşık 1 GB disk alanı gerekir.
+Python 3.12+, [git](https://git-scm.com/downloads) (pip, `universal-brain` paketini GitHub'dan çeker) ve yaklaşık 1 GB disk alanı gerekir.
 
 ```powershell
 git clone https://github.com/orhanucok/cortex-studio

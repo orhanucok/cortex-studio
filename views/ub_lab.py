@@ -60,7 +60,7 @@ with tab_live:
     if st.button(T("Extract embedding", "Embedding çıkar"), type="primary"):
         m = model()
         t = time.perf_counter()
-        tok = ub.embed_raw(raw, [start], duration)[0]  # (C, T, 768)
+        tok = ub.embed_raw(raw, [start], duration)[0]  # (C, T, hidden)
         st.session_state["live_tok"] = (tok, raw.ch_names, time.perf_counter() - t, m.device, start, duration)
     if "live_tok" in st.session_state:
         tok, chs, sec, dev, s0, d0 = st.session_state["live_tok"]
@@ -69,7 +69,7 @@ with tab_live:
                              T("channel × 0.5 s patch × dim", "kanal × 0.5 s yama × boyut"))
         with c[1]: ui.card(T("Time", "Süre"), f"{sec:.2f} s", T(f"device: {dev} (preprocessing + encoder)", f"cihaz: {dev} (ön işlem + encoder)"))
         with c[2]: ui.card(T("Window", "Pencere"), f"{s0:.1f}–{s0 + d0:.1f} s")
-        with c[3]: ui.card(T("Mean vector", "Ortalama vektör"), "768-D", f"‖v‖ = {np.linalg.norm(tok.mean((0, 1))):.2f}")
+        with c[3]: ui.card(T("Mean vector", "Ortalama vektör"), f"{tok.shape[-1]}-D", f"‖v‖ = {np.linalg.norm(tok.mean((0, 1))):.2f}")
         norms = np.linalg.norm(tok, axis=-1)
         fig = go.Figure(go.Heatmap(z=norms, x=[f"{0.5 * i:.1f}s" for i in range(tok.shape[1])], y=chs,
                                    colorscale="Magma", colorbar=dict(title="‖token‖")))
@@ -146,7 +146,7 @@ with tab_repr:
             fig = px.scatter(df, x="x", y="y", color=color_by, hover_data=[trial_col, sub_col, cls_col],
                              color_discrete_map=cmap if color_by == cls_col else None, opacity=0.8)
             fig.update_traces(marker=dict(size=6))
-            ui.plot(ui.fig_layout(fig, 560, title=T(f"{method} · 768-D mean token (n={len(df)})", f"{method} · 768-B ortalama token (n={len(df)})")))
+            ui.plot(ui.fig_layout(fig, 560, title=T(f"{method} · mean token (n={len(df)})", f"{method} · ortalama token (n={len(df)})")))
             c = st.columns(2)
             with c[0]: ui.card(T("Silhouette (class)", "Siluet (sınıf)"), f"{sil_cls:.3f}", T("-1…1; >0: classes separate", "-1…1; >0 sınıflar ayrışıyor"))
             with c[1]: ui.card(T("Silhouette (subject)", "Siluet (katılımcı)"), f"{sil_sub:.3f}",
@@ -209,9 +209,9 @@ with tab_chan:
         acc_col = T("accuracy", "doğruluk")
         top = pd.DataFrame({T("channel", "kanal"): chs, acc_col: acc}).sort_values(acc_col, ascending=False).head(10)
         st.dataframe(top.round(3), hide_index=True)
-        st.caption(T("A separate logistic regression on each channel's 768-D embedding (time average), with 3-fold "
+        st.caption(T("A separate logistic regression on each channel's embedding (time average), with 3-fold "
                      "cross-validation over run pairs (never train and test on the same run). High accuracy on frontal "
                      "channels can point to an eye-movement (EOG) confound.",
-                     "Her kanalın 768-B embedding'i (zaman ortalaması) ile ayrı bir lojistik regresyon; koşu çiftleri "
+                     "Her kanalın embedding'i (zaman ortalaması) ile ayrı bir lojistik regresyon; koşu çiftleri "
                      "arasında 3 katlı çapraz doğrulama (aynı koşudan eğitim ve test yok). Ön kanallarda yüksek doğruluk, "
                      "göz hareketi (EOG) karışıklığına işaret edebilir."))

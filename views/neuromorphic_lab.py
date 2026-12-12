@@ -121,10 +121,10 @@ with tab_distill:
         st.stop()
     R = experiment.load_run(runs[0])
     res = R["result"]
-    st.markdown(T("Teacher: **UB+MLP** (cross-subject fold model). Student: 768 → *N* LIF → 4 LIF; the input is "
+    st.markdown(T("Teacher: **UB+MLP** (cross-subject fold model). Student: embedding → *N* LIF → 4 LIF; the input is "
                   "given as a constant current for *T* steps, class = output spike count. Loss = α·KD + (1−α)·CE. "
                   "Evaluation is on the **unseen test subjects** of the teacher's fold.",
-                  "Öğretmen: **UB+MLP** (katılımcı-bağımsız kat modeli). Öğrenci: 768 → *N* LIF → 4 LIF, "
+                  "Öğretmen: **UB+MLP** (katılımcı-bağımsız kat modeli). Öğrenci: embedding → *N* LIF → 4 LIF, "
                   "girdi sabit akım olarak *T* adım verilir, sınıf = çıkış spike sayısı. Kayıp = α·KD + (1−α)·CE. "
                   "Değerlendirme, öğretmenle aynı kattaki **görülmemiş test katılımcıları** üzerindedir."))
     cc = st.columns(5)

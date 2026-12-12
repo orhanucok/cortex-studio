@@ -58,7 +58,7 @@ The interface is in English by default. A Turkish UI is one click away: the **EN
 
 ## Install
 
-You need Python 3.12+ and about 1 GB of disk space (model 0.5 GB, 10 subjects 0.2 GB).
+You need Python 3.12+, [git](https://git-scm.com/downloads) (pip fetches `universal-brain` from GitHub) and about 1 GB of disk space (model 0.5 GB, 10 subjects 0.2 GB).
 
 ```bash
 git clone https://github.com/orhanucok/cortex-studio
