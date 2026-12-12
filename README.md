@@ -8,6 +8,7 @@ Run Meta's [Universal Brain](https://github.com/facebookresearch/universal-brain
 [![License: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Model weights: CC BY-NC 4.0](https://img.shields.io/badge/model%20weights-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/orhanucok/cortex-studio/blob/main/notebooks/quickstart.ipynb)
 
 [Türkçe README](README_TR.md) · [Research log](RESEARCH_LOG.md) · [Quickstart notebook](notebooks/quickstart.ipynb)
 
